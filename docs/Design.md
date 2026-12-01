@@ -1,6 +1,6 @@
 # Design
 
-This page is the **Design** wiki page for CityDex: the UML class diagram and the data model. Copy it into the repository's GitHub wiki as a page named `Design` (GitHub wikis render the Mermaid diagram below).
+The UML class diagram and data model for CityDex, also published as the [Design wiki page](https://github.com/rahuljauhari3/citydex-web/wiki/Design).
 
 ## UML class diagram
 

@@ -10,7 +10,7 @@ CS 5610 Web Development, Fall 2026: open-ended final project.
 |---|---|
 | Live client | _add your Vercel URL_ |
 | Live API | _add your Render URL_ |
-| Design (UML + data model) | [`docs/Design.md`](docs/Design.md), also published as the wiki page **Design** |
+| Design (UML + data model) | [Design wiki page](https://github.com/rahuljauhari3/citydex-web/wiki/Design) (source: [`docs/Design.md`](docs/Design.md)) |
 | Design note + user guide | [`docs/Writeup.md`](docs/Writeup.md) |
 
 ## Stack
