@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+ * CityDex pixel theme. Tailwind v4 tokens become classes such as
+ * bg-parchment, text-wood-dark, border-rarity-rare and font-heading.
+ */
+@theme {
+  --color-parchment: #f4e4c1;
+  --color-paper: #fffaf0;
+  --color-wood-dark: #5b3a29;
+  --color-wood-light: #a0703c;
+  --color-ink: #2b1d14;
+  --color-grass: #3f7d1c;
+  --color-sky: #2a7fa8;
+  --color-berry: #b0302a;
+
+  --color-rarity-common: #b0aba3;
+  --color-rarity-uncommon: #3c8c40;
+  --color-rarity-rare: #1f6fc0;
+  --color-rarity-epic: #8a2aa0;
+  --color-rarity-legendary: #f2b705;
+
+  --font-heading: var(--font-pixelify-sans), "Courier New", monospace;
+  --font-label: var(--font-silkscreen), "Courier New", monospace;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/*
+ * Grid items default to min-width: auto, so one long unbreakable line
+ * (a truncated username, say) can stretch a column past the screen on phones.
+ */
+.grid > * {
+  min-width: 0;
+}
+
+/* Chunky pixel shadow for wooden panels. */
+.pixel-shadow {
+  box-shadow: 4px 4px 0 0 var(--color-wood-dark);
+}
+
+/* Visible keyboard focus on every interactive element. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+/* Leaflet popups pick up the theme font. */
+.leaflet-container {
+  font-family: var(--font-body);
+}
