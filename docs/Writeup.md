@@ -9,12 +9,13 @@ The project is the open-ended option of the CS 5610 final project: a full-stack 
 ## Architecture
 
 ```
-Browser ── Next.js client (Vercel) ── axios, cookies ──▶ Express API (Render) ── Mongoose ──▶ MongoDB Atlas
+Browser ── axios ──▶ Next.js client (Vercel) ── /api/* rewrite, cookies ──▶ Express API (Render) ── Mongoose ──▶ MongoDB Atlas
    │
    └── axios (no cookies) ──▶ OpenStreetMap Nominatim (search, lookup) and Wikipedia (summaries)
 ```
 
 - **Client** (`client/`): Next.js App Router, React, Tailwind CSS v4, Zustand. Pages are client components that load data through services (`client/services/*`). The signed-in account lives in one Zustand store (`client/stores/accountStore.ts`). Everything else that a page shows is encoded in the URL (`/search?criteria=…`, `/details/{id}`, `/profile/{id}`, `/dex?rarity=…`, `/admin?q=…&role=…`), so a reload shows the same thing.
+- **API proxy**: the browser calls `/api/*` on the client's own domain, and `client/next.config.ts` rewrites those requests to the Express server. The session cookie stays first-party, so browsers that block third-party cookies still keep you signed in.
 - **Server** (`server/`): Express 5 in TypeScript. Each domain folder under `server/CityDex/` has a schema, model, DAO and routes, the same layout as the Kambaz server. Sessions are stored in MongoDB with connect-mongo. Errors are returned as `{ message }` with a meaningful status code.
 - **External APIs**: search and details call Nominatim straight from the browser, so results really come from the remote API. The local database only stores a place once someone acts on it, and search results are augmented with local data ("Collected by 3 explorers").
 

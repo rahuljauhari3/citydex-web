@@ -58,10 +58,10 @@ The API tests (`server/tests/api.test.ts`) cover sign-up and sign-in, role check
 
 1. **MongoDB Atlas**: create a free cluster, a database user, and allow access from anywhere (`0.0.0.0/0`), which Render needs. Copy the `mongodb+srv://…/citydex` connection string.
 2. **Render (API)**: create a Blueprint from this repository. [`render.yaml`](render.yaml) points at `server/`. Set `DATABASE_CONNECTION_STRING` and `CLIENT_URL` (your Vercel URL). `SEED_IF_EMPTY=true` loads the demo data on the first start.
-3. **Vercel (client)**: import the repository with **Root Directory** `client` and set `NEXT_PUBLIC_HTTP_SERVER` to the Render URL.
+3. **Vercel (client)**: import the repository with **Root Directory** `client` and set `NEXT_PUBLIC_HTTP_SERVER` to the Render URL (for example `https://citydex-server.onrender.com`).
 4. Put both URLs in the table at the top and in `client/lib/site.ts`.
 
-In production the session cookie is `SameSite=None; Secure`, because the client and API are on different domains.
+The browser never calls Render directly. It calls `/api/*` on the Vercel site, and `client/next.config.ts` forwards those requests to `NEXT_PUBLIC_HTTP_SERVER`. That keeps the session cookie first-party, so sign-in also works in Safari and incognito windows, which block third-party cookies. Render's free tier sleeps when idle, so the first request after a while can take up to a minute.
 
 ## Project layout
 
